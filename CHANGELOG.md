@@ -1,3 +1,7 @@
+## Unreleased
+
+- **Built with Go 1.27.5, which closes a hole that let a forged certificate pass as real.**
+
 ## v1.3.5 (2026-10-20)
 
 - build with Go 1.26.9 for its fixes to the standard library's HTTP and TLS code, mostly ways a misbehaving connection could stall or crash the program (CVE-2026-78667, CVE-2026-78669, CVE-2026-97031 and others); govulncheck finds tctest reaches several of them, and the binary now scans clean ([#152](https://github.com/katbyte/tctest/pull/152))

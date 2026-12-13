@@ -95,11 +95,9 @@ func (r Repo) ListAllPullRequests(state string, cb func([]*github.PullRequest, *
 	client, ctx := r.NewClient()
 
 	opts := &github.PullRequestListOptions{
-		State: state,
-		ListOptions: github.ListOptions{
-			Page:    1,
-			PerPage: 100,
-		},
+		State:   state,
+		Page:    1,
+		PerPage: 100,
 	}
 
 	for {
