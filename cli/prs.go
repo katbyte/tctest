@@ -112,8 +112,7 @@ func (f *FlagData) GetAndRunPrsTests(prs map[int]string, testRegExParam string) 
 			case f.RunAllTests:
 				testRegEx = "TestAcc"
 			case testRegEx == "":
-				allTests := append([]string{}, tests...)
-				allTests = append(allTests, f.AddTests...)
+				allTests := slices.Concat(tests, f.AddTests)
 
 				if len(allTests) == 0 {
 					cout.Errorf("  %s<red>ERROR:</> no tests found, use TestAcc or --all to run all tests\n", serviceInfo)
